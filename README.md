@@ -26,8 +26,9 @@ Empty until real runs are done. Fill from `results/summary.csv` (5 classes: norm
 
 ```
 pip install -r requirements.txt
-python -m pytest                       # 13 tests, a few seconds
+python -m pytest                       # 16 tests, a few seconds
 python run_experiment.py --data synthetic --rounds 10      # smoke test, no download
+python -m fedids.check data/KDDTrain+.txt data/KDDTest+.txt   # check the real files first
 python run_experiment.py --data nsl-kdd \
     --train-path data/KDDTrain+.txt --test-path data/KDDTest+.txt \
     --alphas 0.1 0.5 100 --seeds 0 1 2 --rounds 30 --centralized
@@ -43,6 +44,7 @@ fedids/partition.py    Dirichlet non-IID split and per-client class counts
 fedids/model.py        small MLP in NumPy (forward, backward, bytes, distance)
 fedids/federated.py    local training, FedAvg, federated and centralized runs
 fedids/metrics.py      accuracy, macro-F1, per-class recall
+fedids/check.py        checks real NSL-KDD files before a run
 run_experiment.py      command line runner, writes results/summary.csv
 tests/                 unit tests (including a gradient check)
 ```

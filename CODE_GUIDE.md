@@ -32,6 +32,12 @@ Data shapes: `x` is `(n_samples, n_features)` float32, `y` is `(n_samples,)` int
 ## fedids/metrics.py
 - `evaluate`: accuracy, macro-F1 (every class equal weight) and per-class recall. Use recall on r2l and u2r to see the rare attacks; accuracy alone hides them.
 
+## fedids/check.py
+- Run this on the real NSL-KDD files before any experiment: `python -m fedids.check data/KDDTrain+.txt data/KDDTest+.txt`.
+- `check_file` reads one file and returns (problems, class counts, attack names). It checks 43 columns, missing values in the 41 features, and that every attack name has a family in `fedids/data.py`.
+- `main` prints rows and class counts per file, lists attack names that appear only in the test file (normal for NSL-KDD), and exits with 1 if any problem was found.
+- Debug: "attack names with no family" -> add the names to `_ATTACK_FAMILIES` in `fedids/data.py`. "columns, expected 43" -> wrong file, or a header row was added.
+
 ## run_experiment.py
 - Parses arguments, loads data, then for each `alpha` and `seed`: partition, run FedAvg, save `results/fedavg_alpha<a>_seed<s>.json` (every round) and a row for `results/summary.csv` (final round).
 - It prints the class-count table for the first seed so you can see the split.
@@ -42,3 +48,4 @@ Data shapes: `x` is `(n_samples, n_features)` float32, `y` is `(n_samples,)` int
 - `test_model.py`: softmax is stable, gradients match finite differences, byte count and distance are right.
 - `test_federated.py`: FedAvg weights correctly, training learns on synthetic data, communication bytes match the formula.
 - `test_data.py`: the loader works on small files in the real NSL-KDD format (the real files are not in the repo), and unknown attack names fail loudly.
+- `test_check.py`: the checker passes good files, reports a wrong column count, and reports an attack name with no family.
